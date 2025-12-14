@@ -16,23 +16,21 @@ class Solution {
      }
      ListNode temp=head;
      while(temp.next!=null){
-        n++;
         temp=temp.next;
-        
+        n++;
      }
-     k=k%n;
-     if(k==0){
-        return head;
-     }
-    temp.next=head;
-    ListNode curr=head;
+        k=k%n;
+        if(k==0){
+            return head;
+        }
+     temp.next=head;
+        ListNode swap=head;
     for(int i=1;i<n-k;i++){
-        curr=curr.next;
+        swap=swap.next;
     }
-    ListNode newHead=curr.next;
-    curr.next=null;
-    return newHead;
 
-        
+    ListNode curr=swap.next;
+    swap.next=null;
+    return curr;
     }
 }
