@@ -10,18 +10,30 @@
  */
 class Solution {
     public ListNode oddEvenList(ListNode head) {
-        if(head==null || head.next==null)return head;
-        ListNode odd=head;
-        ListNode even=head.next;
-        ListNode evenHead=even;
-        while(even!=null && even.next!=null){
-            odd.next=even.next;
-            odd=odd.next;
+     ListNode odd= new ListNode(-1);
+     ListNode even=new ListNode(-1);
+     ListNode dummyeven=even;
+     ListNode dummyodd=odd;
 
-            even.next=odd.next;
-            even=even.next;
+    ListNode temp=head;
+    int count=1;
+    while(temp!=null){
+        if((count)%2==0){
+            dummyeven.next=new ListNode(temp.val);
+            dummyeven=dummyeven.next;
+
         }
-        odd.next=evenHead;
-        return head;
+        else{
+            dummyodd.next=new ListNode(temp.val);
+            dummyodd=dummyodd.next;
+        }
+        temp=temp.next;
+        count++;
+    }
+    ListNode newHead=odd.next;
+    dummyodd.next=even.next;
+    dummyeven.next=null;
+    return newHead;
+
     }
 }
