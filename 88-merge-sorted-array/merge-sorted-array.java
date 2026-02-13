@@ -18,6 +18,8 @@ class Solution {
         while(j<n){
             ans[k++]=nums2[j++];
         }
+
+        // this is important to copy back the temp array(ans) to the original one
         for(int x=0;x<n+m;x++){
             nums1[x]=ans[x];
         }
