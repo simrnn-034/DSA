@@ -1,19 +1,23 @@
 class Solution {
     public List<List<Integer>> subsets(int[] nums) {
-       List<List<Integer>> ans=new ArrayList<>();
-        List<Integer>subset=new ArrayList<>();
-        subseq(ans,nums,subset,0);
-        return ans;
+    
+            List<List<Integer>> ans=new ArrayList<>();
+            List<Integer> sub=new ArrayList<>();
+            Sub(ans,nums,0,sub);
+            return ans;
+        
+
     }
-    public void subseq(List<List<Integer>> ans,int[]nums,List<Integer> subset,int index){
-        if(index==nums.length){
-            ans.add(new ArrayList<>(subset));
-            return;
+
+    public void Sub(List<List<Integer>> ans, int []nums, int index,List<Integer> sub){
+        if(nums.length==index){
+            ans.add(new ArrayList<>(sub));
+            return ;
         }
-        subseq(ans,nums,subset,index+1);
-        subset.add(nums[index]);
-        subseq(ans,nums,subset,index+1);
-        subset.remove(subset.size()-1);
-       
+        Sub(ans,nums,index+1,sub);
+        sub.add(nums[index]);
+        Sub(ans,nums,index+1,sub);
+        sub.remove(sub.size()-1);
     }
+ 
 }
