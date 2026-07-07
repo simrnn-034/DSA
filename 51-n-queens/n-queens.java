@@ -1,59 +1,42 @@
 class Solution {
     public List<List<String>> solveNQueens(int n) {
-      boolean [][]board=new boolean[n][n];
-      List<List<String>> ans=new ArrayList<>();
-      queens(board,0,ans);  
-      return ans;
+        List<List<String>> ans = new ArrayList<>();
+        char[][] board = new char[n][n];
+        for(int i=0;i<n;i++){
+            for(int j=0;j<n;j++){
+                board[i][j]='.';
+            }
+        }
+        nQueens(board,0,n,ans);
+        return ans;
     }
-
-    public void queens(boolean [][] board,int row,List<List<String>> ans){
-        if(row==board.length){
-            ans.add(display(board));
-            return ;
+    public static void nQueens(char[][] board,int row, int n, List<List<String>> ans){
+        if(row == n) {
+           List<String> l1 = new ArrayList<>();
+          for (int i = 0; i < n; i++) {
+             l1.add(new String(board[i]));
+          }
+         ans.add(l1);
+         return;
         }
-        for(int i=0;i<board.length;i++){
-            if(isSafe(board,row,i)){
-            board[row][i]=true;
-            queens(board,row+1,ans);
-            board[row][i]=false;
+        for(int j=0;j<n;j++){
+            if(isSafe(board,row,j,n)){
+                board[row][j]='Q';
+                nQueens(board,row+1,n,ans);
+                board[row][j]='.';
             }
         }
     }
-
-    public boolean isSafe(boolean [][]board,int row,int col){
-        for(int i=1;i<=row;i++){
-            if(board[row-i][col]){
-                return false;
-            }
+    public static boolean isSafe(char[][] board, int row, int col, int n){
+        for(int i=0;i<row;i++){
+            if(board[i][col]=='Q') return false;
         }
-        int maxLeft=Math.min(row,col);
-        for(int i=1;i<=maxLeft;i++){
-            if(board[row-i][col-i]){
-                return false;
-            }
+        for(int i= row-1,j=col-1;i>=0 && j>=0;i--,j--){
+            if(board[i][j]=='Q') return false;
         }
-        int maxRight=Math.min(row,board.length-col-1);
-        for(int i=1;i<=maxRight;i++){
-            if(board[row-i][col+i]){
-                return false;
-            }
+        for(int i= row-1,j=col+1;i>=0 && j<n;i--,j++){
+            if(board[i][j]=='Q') return false;
         }
         return true;
     }
-
-    static List<String> display(boolean[][]board){
-        List<String> sol=new ArrayList<>();
-        for(int i=0;i<board.length;i++){
-            char[]p=new char[board.length];
-            Arrays.fill(p,'.');
-            for(int j=0;j<board.length;j++){
-                if(board[i][j]){
-                    p[j]='Q';
-                }
-            }
-            sol.add(new String(p));
-        }
-        return sol;
-    }
-
 }
