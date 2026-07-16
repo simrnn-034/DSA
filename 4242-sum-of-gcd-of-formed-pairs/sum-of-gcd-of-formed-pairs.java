@@ -10,6 +10,11 @@ class Solution {
             r++;
         }
         Arrays.sort(ans);
+// After sorting the array, the loop:
+// takes the smallest and largest element,
+// then the second smallest and second largest,
+// then the third smallest and third largest,
+// and so on,
         long sum=0;
          int n = ans.length;
         for (int i = 0; i < n / 2; i++) {
