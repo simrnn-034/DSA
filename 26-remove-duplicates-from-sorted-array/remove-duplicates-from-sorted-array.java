@@ -1,13 +1,13 @@
 class Solution {
     public int removeDuplicates(int[] nums) {
-        HashSet<Integer> s=new HashSet<>();
         int indx=0;
-        for(int i=0;i<nums.length;i++){
-            if(!s.contains(nums[i])){
-                s.add(nums[i]);
-                nums[indx++]=nums[i];
+        HashSet<Integer> set=new HashSet<>();
+        for(int val:nums){
+            if(!set.contains(val)){
+            set.add(val);
+            nums[indx++]=val;
             }
         }
-        return indx;
+        return set.size();
     }
 }
