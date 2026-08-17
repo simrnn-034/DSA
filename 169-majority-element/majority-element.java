@@ -4,9 +4,9 @@ class Solution {
         for(int i=0;i<nums.length;i++){
             map.put(nums[i],map.getOrDefault(nums[i],0)+1);
         }
-        for(Map.Entry<Integer,Integer> obj:map.entrySet()){
-            if(obj.getValue()>nums.length/2){
-                return obj.getKey();
+        for(int key:map.keySet()){
+            if(map.get(key)>(nums.length)/2){
+                return key;
             }
         }
         return 0;
