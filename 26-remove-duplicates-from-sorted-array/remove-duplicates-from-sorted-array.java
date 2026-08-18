@@ -2,10 +2,10 @@ class Solution {
     public int removeDuplicates(int[] nums) {
         int indx=0;
         HashSet<Integer> set=new HashSet<>();
-        for(int val:nums){
-            if(!set.contains(val)){
-            set.add(val);
-            nums[indx++]=val;
+        for(int i=0;i<nums.length;i++){
+            if(!set.contains(nums[i])){
+                set.add(nums[i]);
+                nums[indx++]=nums[i];
             }
         }
         return set.size();
