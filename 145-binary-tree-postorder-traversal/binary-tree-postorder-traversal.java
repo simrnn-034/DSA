@@ -15,9 +15,9 @@
  */
 class Solution {
     public List<Integer> postorderTraversal(TreeNode root) {
-        List<Integer> ans=new ArrayList<>();
-        post(root,ans);
-        return ans;
+     List<Integer> ans=new ArrayList<>();
+     post(root,ans);
+     return ans;   
     }
     public void post(TreeNode root,List<Integer> ans){
         if(root==null){
