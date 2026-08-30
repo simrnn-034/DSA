@@ -19,6 +19,7 @@ class Solution {
         }
         
        }
+       //take 3 scenarios here deletion once from left (both max and min) then from right and then separately and then return the min one;
        int left=Math.min(max_idx,min_idx);
        int right=Math.max(max_idx,min_idx);
        int fromleft=right+1;
