@@ -1,5 +1,6 @@
 class Solution {
     public int largestRectangleArea(int[] heights) {
+        //ethe appa stack ch indices store krwani hai not the values
         Stack <Integer> s=new Stack<>();
         int n=heights.length;
         int max=0;
