@@ -4,11 +4,11 @@ class Solution {
         int j=b.length()-1;
         int carry=0;
         StringBuilder sb=new StringBuilder();
-        while(i>=0 || j>=0 || carry==1 ){
+         while(i>=0 || j>=0 || carry==1){
             int sum=carry;
             if(i>=0){
-            sum+=a.charAt(i)-'0';
-            i--;
+                sum+=a.charAt(i)-'0';
+                i--;
             }
             if(j>=0){
                 sum+=b.charAt(j)-'0';
@@ -16,9 +16,7 @@ class Solution {
             }
             sb.append(sum%2);
             carry=sum/2;
-        }
-        return sb.reverse().toString();
-        
-
+         }
+         return sb.reverse().toString();
     }
 }
