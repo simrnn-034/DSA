@@ -1,16 +1,36 @@
 class Solution {
     public int[] searchRange(int[] nums, int target) {
-        int [] ans={-1,-1};
-      for(int i=0;i<nums.length;i++){
-            if(nums[i]==target){
-                if(ans[0]==-1){
-                    ans[0]=i;
-                }
-                ans[1]=i;
+        int []ans={-1,-1};
+        int si=0;
+        int ei=nums.length-1;
+        while(si<=ei){
+            int mid=si+(ei-si)/2;
+            if(nums[mid]==target){
+                ans[0]=mid;
+                ei=mid-1;
             }
-      }
-      return ans;
-
-
+            if(nums[mid]<target){
+                si=mid+1;
+            }
+            else{
+                ei=mid-1;
+            }
+        }
+        si=0;
+        ei=nums.length-1;
+        while(si<=ei){
+            int mid=si+(ei-si)/2;
+            if(nums[mid]==target){
+                ans[1]=mid;
+                si=mid+1;
+            }
+            else if(nums[mid]>target){
+                ei=mid-1;
+            }
+            else{
+                si=mid+1;
+            }
+        }
+        return ans;
     }
 }
