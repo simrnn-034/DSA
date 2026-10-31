@@ -1,15 +1,18 @@
 class Solution {
     public int findContentChildren(int[] g, int[] s) {
-        Arrays.sort(g);
-        Arrays.sort(s);
-        int l=0;
-        int r=0;
-        while(l<s.length && r<g.length){
-            if(g[r]<=s[l]){
-                r++;
-            }
-            l++;
+       Arrays.sort(g);
+       Arrays.sort(s);
+       int i=0;
+       int j=0;
+       while(i<g.length && j<s.length){
+        if(g[i]<=s[j]){
+            i++;
+            j++;
         }
-        return r;
+        else{
+            j++;
+        }
+       }
+       return i;
     }
 }
