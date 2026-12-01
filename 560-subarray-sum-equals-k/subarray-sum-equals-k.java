@@ -6,12 +6,13 @@ class Solution {
         int count=0;
         for(int i=0;i<nums.length;i++){
             sum+=nums[i];
-            int prefixSum=sum-k;
-            if(map.containsKey(prefixSum)){
-                count+=map.get(prefixSum);
+            int rem=sum-k;
+            if(map.containsKey(rem)){
+                count+=map.get(rem);
             }
             map.put(sum,map.getOrDefault(sum,0)+1);
         }
         return count;
+
     }
 }
