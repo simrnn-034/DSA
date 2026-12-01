@@ -2,7 +2,7 @@ class Solution {
     public boolean isAnagram(String s, String t) {
         HashMap<Character,Integer> map=new HashMap<>();
         for(int i=0;i<s.length();i++){
-            char ch=s.charAt(i);    
+            char ch=s.charAt(i);
             map.put(ch,map.getOrDefault(ch,0)+1);
 
         }
@@ -12,11 +12,9 @@ class Solution {
                 return false;
             }
             map.put(ch,map.get(ch)-1);
-           
         }
-        for(char num:map.keySet()){
-
-            if(map.get(num)!=0){
+        for(char key:map.keySet()){
+            if(map.get(key)!=0){
                 return false;
             }
         }
