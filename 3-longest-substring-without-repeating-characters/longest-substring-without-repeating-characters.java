@@ -1,26 +1,27 @@
 class Solution {
     public int lengthOfLongestSubstring(String s) {
-        char[] str=s.toCharArray();
         int l=0;
-        int j=0;
+        int r=0;
         int curr=0;
         int max=0;
+        char[]str=s.toCharArray();
         HashMap<Character,Integer> map=new HashMap<>();
-       while(j<str.length){
-        if(map.containsKey(str[j])){
-            map.put(str[l],map.get(str[l])-1);
-            if(map.get(str[l])<=0){
-                map.remove(str[l]);
-            }
-            l++;
+        while(r<s.length()){
+            if(map.containsKey(str[r])){
+                map.put(str[l],map.get(str[l])-1);
+                if(map.get(str[l])==0){
+                    map.remove(str[l]);
+                }
+                l++;
             continue;
+               
+                
+            }
+             curr=r-l+1;
+             max=Math.max(curr,max);
+                map.put(str[r],map.getOrDefault(str[r],0)+1);
+r++;
         }
-        curr=j-l+1;
-        max=Math.max(max,curr);
-        map.put(str[j],map.getOrDefault(str[j],0)+1);
-        j++;
-       }
-       return max;
-
-        }
+        return max;
+    }
 }
