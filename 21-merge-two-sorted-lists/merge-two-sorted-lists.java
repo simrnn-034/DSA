@@ -25,16 +25,12 @@ class Solution {
             }
             dummy=dummy.next;
         }
-        while(temp1!=null){
-            dummy.next=new ListNode(temp1.val);
-            temp1=temp1.next;
-            dummy=dummy.next;
-        }
-        while(temp2!=null){
-            dummy.next=new ListNode(temp2.val);
-            temp2=temp2.next;
-            dummy=dummy.next;
-        }
+      if(temp1!=null){
+        dummy.next=temp1;
+      }
+      if(temp2!=null){
+        dummy.next=temp2;
+      }
         return newHead.next;
     }
 }
