@@ -1,13 +1,13 @@
 class Solution {
     public void reverseString(char[] s) {
-        char[]result=new char[s.length];
+        int n=s.length;
         int j=0;
-        for(int i=s.length-1;i>=0;i--){
-            result[j++]=s[i];
+        char[]str=new char[n];
+        for(int i=n-1;i>=0;i--){
+            str[j++]=s[i];
         }
-       for (int i = 0; i < s.length; i++) {
-            s[i] = result[i];
+        for(int i=0;i<n;i++){
+            s[i]=str[i];
         }
-        
     }
 }
