@@ -16,16 +16,16 @@
 class Solution {
     public List<Integer> inorderTraversal(TreeNode root) {
         List<Integer> ans=new ArrayList<>();
-        in(root,ans);
+        inorder(root,ans);
         return ans;
-
     }
-    public void in(TreeNode root,List<Integer> ans){
+    public void inorder(TreeNode root,List<Integer> ans){
         if(root==null){
-            return;
+            // List<Integer> a=new ArrayList<>();
+            return ;
         }
-        in(root.left,ans);
+        inorder(root.left,ans);
         ans.add(root.val);
-        in(root.right,ans);
+        inorder(root.right,ans);
     }
 }
