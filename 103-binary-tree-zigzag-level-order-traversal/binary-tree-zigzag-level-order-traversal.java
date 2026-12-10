@@ -17,7 +17,7 @@ class Solution {
     public List<List<Integer>> zigzagLevelOrder(TreeNode root) {
         List<List<Integer>> ans=new ArrayList<>();
         Queue<TreeNode> q=new  LinkedList<>();
-        //ah chij nvi hai iss ch
+        //ah chij nvi hai iss ch boolean lrfttoright
         
         if(root==null){
             return ans;
@@ -37,6 +37,7 @@ class Solution {
                     q.add(curr.right);
                 }
             }
+            //all this is ne addiittion to level order traversal
             if(!lefttoright){
                 Collections.reverse(sub);
             }
