@@ -15,13 +15,15 @@
  */
 class Solution {
     public boolean isBalanced(TreeNode root) {
-        return hieght(root)!=-1;
+        return height(root)!=-1;
     }
-    public int hieght(TreeNode root){
-        if(root==null)return 0;
-        int left=hieght(root.left);
-        int right=hieght(root.right);
-        if(left==-1){
+    public int height(TreeNode root){
+        if(root==null){
+            return 0;
+        }
+        int left=height(root.left);
+        int right=height(root.right);
+         if(left==-1){
             return -1;
         }
         if(right==-1)return -1;
@@ -29,6 +31,6 @@ class Solution {
         if(ans>1){
             return -1;
         }
-        return Math.max(left,right)+1;
-        }
+        return Math.max(right,left)+1;
+    }
 }
