@@ -1,28 +1,36 @@
+/**
+ * Definition for a binary tree node.
+ * public class TreeNode {
+ *     int val;
+ *     TreeNode left;
+ *     TreeNode right;
+ *     TreeNode() {}
+ *     TreeNode(int val) { this.val = val; }
+ *     TreeNode(int val, TreeNode left, TreeNode right) {
+ *         this.val = val;
+ *         this.left = left;
+ *         this.right = right;
+ *     }
+ * }
+ */
 class Solution {
     public List<List<Integer>> pathSum(TreeNode root, int targetSum) {
-        List<List<Integer>> output = new ArrayList<>();
-        dfs(root, targetSum, 0, output, new ArrayList<>());
-        return output;
-    }
+        List<List<Integer>> ans=new ArrayList<>();
+        dfs(root,targetSum,0,ans,new ArrayList<>());
+        return ans;
+            }
 
-    private void dfs(TreeNode root, int targetSum, int curSum,
-                     List<List<Integer>> output, List<Integer> currentPath) {
-        if (root == null) return;
-
-        // Add current node's value to sum and path
-        curSum += root.val;
-        currentPath.add(root.val);
-
-        // If it's a leaf and path sum equals target, add path to result
-        if (root.left == null && root.right == null && curSum == targetSum) {
-            output.add(new ArrayList<>(currentPath));
-        }
-
-        // Recur for children
-        dfs(root.left, targetSum, curSum, output, currentPath);
-        dfs(root.right, targetSum, curSum, output, currentPath);
-
-        // Backtrack: remove current node
-        currentPath.remove(currentPath.size() - 1);
-    }
+            public void dfs(TreeNode root,int targetSum,int currentSum,List<List<Integer>> ans,List<Integer> sub){
+                if(root==null){
+                    return;
+                }
+                currentSum+=root.val;
+                sub.add(root.val);
+                if(root.left==null && root.right==null && targetSum==currentSum){
+                        ans.add(new ArrayList<>(sub));
+                }
+                dfs(root.left,targetSum,currentSum,ans,sub);
+                dfs(root.right,targetSum,currentSum,ans,sub);
+                sub.remove(sub.size()-1);
+            }
 }
