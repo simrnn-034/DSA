@@ -15,41 +15,15 @@
  */
 class Solution {
     public boolean isValidBST(TreeNode root) {
-       TreeNode curr = root;
-TreeNode pre;
-long prevValue = Long.MIN_VALUE;
+        return check(root,Long.MIN_VALUE,Long.MAX_VALUE);
+    }
 
-while (curr != null) {
-    if (curr.left == null) {
-        if (curr.val <= prevValue) {
+    public boolean check(TreeNode root,long min,long max){
+        if(root==null)return true;
+        if(root.val<=min || root.val>=max){
             return false;
         }
-        prevValue = curr.val;
-        curr = curr.right;
-    } else {
-        pre = curr.left;
-
-        while (pre.right != null && pre.right != curr) {
-            pre = pre.right;
-        }
-
-        if (pre.right == null) {
-            pre.right = curr;
-            curr = curr.left;
-        } else {
-            pre.right = null;
-
-            if (curr.val <= prevValue) {
-                return false;
-            }
-
-            prevValue = curr.val;
-            curr = curr.right;
-        }
-    }
-}
-
-return true;
-
+        return check(root.left,min,root.val) &&  check(root.right,root.val,max);
+        
     }
 }
